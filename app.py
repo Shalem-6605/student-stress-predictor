@@ -26,7 +26,7 @@ except Exception as e:
 st.title("🎓 Student Stress Level Self-Assessment")
 st.write("Academic and lifestyle stress screening powered by Multinomial Logistic Regression.")
 
-tab1, tab2 = st.tabs(["📝 Stress Assessment", "📊 About the Model"])
+tab1, tab2, tab3 = st.tabs(["📝 Stress Assessment", "📊 About the Model", "👥 Group Members"])
 
 with tab1:
     with st.form("stress_form"):
@@ -161,3 +161,18 @@ with tab2:
     - **Educational Disclaimer:** Because this model was trained on synthetic course data, predictions are strictly for educational self-awareness and demonstration purposes only and must not be used for real academic, medical, or psychological decisions.
     - **Data Privacy:** No user inputs are stored, logged, or shared.
     """)
+
+with tab3:
+    st.subheader("Project Group Members")
+    st.write("Developed by:")
+
+    members = [
+        "Gelyn Socoral",
+        "Kurt Chester Jalandoni",
+        "Rinamae Germanilo",
+        "Hannah Shalmmy Esmael",
+        "Jolene Acse"
+    ]
+
+    for member in members:
+        st.markdown(f"- **{member}**")
