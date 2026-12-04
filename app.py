@@ -23,34 +23,12 @@ except Exception as e:
     st.error(f"Application initialization error: stress_model_pipeline.joblib could not be loaded. ({e})")
     st.stop()
 
-if "page" not in st.session_state:
-    st.session_state.page = "assessment"
-
 st.title("🎓 Student Stress Level Self-Assessment")
 st.write("Academic and lifestyle stress screening powered by Multinomial Logistic Regression.")
 
-nav1, nav2, _ = st.columns([1.2, 1.2, 4])
-with nav1:
-    if st.button(
-        "Stress Assessment",
-        type="primary" if st.session_state.page == "assessment" else "secondary",
-        use_container_width=True
-    ):
-        st.session_state.page = "assessment"
-        st.rerun()
+tab1, tab2 = st.tabs(["📝 Stress Assessment", "📊 About the Model"])
 
-with nav2:
-    if st.button(
-        "About the Model",
-        type="primary" if st.session_state.page == "about" else "secondary",
-        use_container_width=True
-    ):
-        st.session_state.page = "about"
-        st.rerun()
-
-st.divider()
-
-if st.session_state.page == "assessment":
+with tab1:
     with st.form("stress_form"):
         c1, c2, c3 = st.columns(3)
 
@@ -159,7 +137,7 @@ if st.session_state.page == "assessment":
 
     st.caption("Disclaimer: Predictions are generated from synthetic course dataset S5 for educational demonstration purposes only and do not constitute clinical or psychological advice.")
 
-elif st.session_state.page == "about":
+with tab2:
     st.subheader("Held-Out Test Set Performance (n = 440)")
 
     m1, m2, m3, m4 = st.columns(4)
