@@ -390,5 +390,5 @@ elif st.session_state.active_view == "members":
     | **Kurt Chester Jalandoni** | Model Development, Training & Deployment | Model development, training, hyperparameter tuning, and Deployment. |
     | **Rinamae Germanilo** | EDA & Preprocessing | Exploratory data analysis (EDA) and data preprocessing. |
     | **Gelyn Socoral** | Evaluation & Interpretability | Model evaluation metrics and feature interpretability. |
-    | **Jolene Acse** | Technical & Documentation | Technical Report and Documentation. |
+    | **Jolene Acse** | Technical & Documentation | Technical Report and IMRaD report compilation. |
     """)
