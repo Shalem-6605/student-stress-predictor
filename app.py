@@ -388,7 +388,7 @@ elif st.session_state.active_view == "members":
     | :--- | :--- | :--- |
     | **Hannah Shalmmy Esmael** | Project Leader, Repository Lead & Deployment | Project coordination, GitHub repository management, and Deployment. |
     | **Kurt Chester Jalandoni** | Model Development, Training & Deployment | Model development, training, hyperparameter tuning, and Deployment. |
-    | **Rinamae Germanilo** | EDA & Preprocessing | Exploratory data analysis (EDA) and data preprocessing. |
-    | **Gelyn Socoral** | Evaluation & Interpretability | Model evaluation metrics and feature interpretability. |
+    | **Rinamae Germanilo** | Evaluation & Interpretability | Model evaluation metrics and feature interpretability. |
+    | **Gelyn Socoral** | EDA & Preprocessing | Exploratory data analysis (EDA) and data preprocessing |
     | **Jolene Acse** | Technical & Documentation | Technical Report and IMRaD report compilation. |
     """)
