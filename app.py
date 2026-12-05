@@ -9,7 +9,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# Subtle styling for top-right navigation buttons and clean spacing
 st.markdown("""
 <style>
     .block-container {
@@ -37,14 +36,13 @@ except Exception as e:
     st.error(f"Application initialization error: `stress_model_pipeline.joblib` could not be loaded. ({e})")
     st.stop()
 
-# Track active view in session state
 if "active_view" not in st.session_state:
     st.session_state.active_view = "assessment"
 
 # ==========================================
 # TOP HEADER BAR WITH TOP-RIGHT NAVIGATION
 # ==========================================
-header_left, header_right = st.columns([3.2, 1.8], vertical_alignment="center")
+header_left, header_right = st.columns([3.0, 2.0], vertical_alignment="center")
 
 with header_left:
     st.title("🎓 Student Stress Level Self-Assessment")
@@ -118,7 +116,8 @@ if st.session_state.active_view == "assessment":
 
     if submitted:
         try:
-            input_df = pd.DataFrame([{
+            # Build dictionary with all possible raw + engineered features
+            all_inputs = {
                 "age": age,
                 "sex": sex,
                 "units_enrolled": units_enrolled,
@@ -131,8 +130,17 @@ if st.session_state.active_view == "assessment":
                 "caffeine_cups_per_day": caffeine_cups_per_day,
                 "social_support_1to5": social_support,
                 "financial_worry_1to5": financial_worry,
-                "deadlines_per_unit": float(deadlines_this_week) / float(units_enrolled)
-            }])
+                "deadlines_per_unit": float(deadlines_this_week) / float(units_enrolled),
+                "sleep_deficit": max(0.0, 8.0 - float(sleep_hours)),
+                "academic_load_ratio": float(deadlines_this_week) / float(units_enrolled)
+            }
+
+            # Automatically match the exact columns expected by the saved .joblib pipeline
+            if hasattr(model, "feature_names_in_"):
+                expected_cols = list(model.feature_names_in_)
+                input_df = pd.DataFrame([{col: all_inputs[col] for col in expected_cols}])
+            else:
+                input_df = pd.DataFrame([all_inputs])
 
             pred_class = model.predict(input_df)[0]
             probs = model.predict_proba(input_df)[0]
@@ -162,15 +170,16 @@ if st.session_state.active_view == "assessment":
                         "Seeking peer/counselor support and adjusting daily habits is strongly encouraged."
                     )
 
-                # Local feature explanation
                 prep = model.named_steps["prep"]
                 clf = model.named_steps["clf"]
                 x_transformed = prep.transform(input_df)[0]
                 class_idx = classes.index(pred_class)
                 contributions = x_transformed * clf.coef_[class_idx]
 
+                # Match length safely between transformed features and feature_names
+                safe_names = feature_names if len(feature_names) == len(contributions) else [f"Feature {i+1}" for i in range(len(contributions))]
                 contrib_df = pd.DataFrame({
-                    "Feature": feature_names,
+                    "Feature": safe_names,
                     "Contribution": contributions
                 }).sort_values(by="Contribution", ascending=False)
 
@@ -186,9 +195,9 @@ if st.session_state.active_view == "assessment":
                 })
                 st.bar_chart(prob_df.set_index("Stress Level"))
 
-        except Exception:
+        except Exception as err:
             st.error(
-                "An unexpected error occurred while processing your input. "
+                f"An unexpected error occurred while processing your input ({err}). "
                 "Please verify that all fields contain valid values within the allowed ranges."
             )
 
@@ -218,7 +227,7 @@ elif st.session_state.active_view == "about":
     ### Dataset Source & Ethical Disclaimer
     * **Dataset:** Course Synthetic Dataset **S5** (`S5_student_stress_level.csv`, 2,200 simulated student records across 14 variables).
     * **Educational Use Disclaimer:** Because this model was trained on synthetic data created for academic modeling, all predictions are strictly for **educational self-awareness and demonstration purposes only** and must not be used for real academic, medical, or psychological decisions.
-    * **Data Privacy (RA 10173):** In compliance with the Data Privacy Act of 2012, this application processes inputs transiently in memory and does not collect, store, or transmit any user-submitted data.
+    * **Data Privacy (RA 10173):** In compliance with the Data Privacy Act of 2012, this application processes inputs transiently in memory and does not collect, store, or log any user-submitted data.
     """)
 
 # ==========================================
@@ -228,30 +237,12 @@ elif st.session_state.active_view == "members":
     st.subheader("👥 Group Members & Contributions")
     st.write("Bachelor of Science in Computer Science (BSCS 4B) — Iloilo Science and Technology University (ISAT U)")
 
-    members_df = pd.DataFrame([
-        {
-            "Member Name": "Hannah Shalmmy Esmael",
-            "Role": "Project Leader, Repository Lead & Deployment",
-            "Assigned Responsibilities": "Project coordination, GitHub repository management, and deployment."
-        },
-        {
-            "Member Name": "Kurt Chester Jalandoni",
-            "Role": "Model Development, Training & Deployment",
-            "Assigned Responsibilities": "Model development, training, hyperparameter tuning, and deployment."
-        },
-        {
-            "Member Name": "Rinamae Germanilo",
-            "Role": "EDA & Preprocessing",
-            "Assigned Responsibilities": "Exploratory data analysis (EDA) and data preprocessing."
-        },
-        {
-            "Member Name": "Gelyn Socoral",
-            "Role": "Evaluation & Interpretability",
-            "Assigned Responsibilities": "Model evaluation metrics and feature interpretability."
-        },
-        {
-            "Member Name": "Jolene Acse",
-            "Role": "Technical & Documentation",
-            "Assigned Responsibilities": "Technical Report and Documentation."
-        }
-    ])
+    st.markdown("""
+    | Member Name | Role | Assigned Responsibilities |
+    | :--- | :--- | :--- |
+    | **Hannah Shalmmy Esmael** | Project Leader, Repository Lead & Deployment | Project coordination, GitHub repository management, and web app deployment on Render. |
+    | **Kurt Chester Jalandoni** | Model Development, Training & Deployment | Model development, training, hyperparameter tuning, and Render deployment. |
+    | **Rinamae Germanilo** | EDA & Preprocessing | Exploratory data analysis (EDA) and data preprocessing. |
+    | **Gelyn Socoral** | Evaluation & Interpretability | Model evaluation metrics and feature interpretability. |
+    | **Jolene Acse** | Technical & Documentation | Technical documentation and IMRaD report compilation. |
+    """)
