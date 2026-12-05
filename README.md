@@ -2,9 +2,9 @@
 
 A machine learning web application built with **Scikit-Learn** and **Streamlit** that classifies student stress levels (`Low`, `Moderate`, `High`) based on academic workload, daily habits, physiological indicators, and psychosocial support using `S5_student_stress_level.csv`.
 
-- **Live Deployed App:** `[Paste your Render URL here, e.g., https://student-stress-predictor.onrender.com]`
-- **Course & Section:** `[Insert Course Code, Year & Section]`
-- **Group Members:** `[Member 1]`, `[Member 2]`, `[Member 3]`, `[Member 4]`, `[Member 5]`
+- **Live Deployed App:** `https://student-stress-predictor-bw4n.onrender.com`
+- **Course & Section:** `BSCS 4B`
+- **Group Members:** `Hannah Shalmmy Esmael`, `Kurt Chester Jalandoni`, `Jolene Acse`, `Gelyn Socoral`, `Rinamae Germanilo`
 
 ---
 
